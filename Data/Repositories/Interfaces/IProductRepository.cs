@@ -1,0 +1,18 @@
+﻿using IMS.Data.Models;
+
+namespace IMS.Data.Repositories.Interfaces
+{
+    public interface IProductRepository
+    {
+        Task<List<Product>> GetAllAsync(CancellationToken cancellationToken);
+        Task<Product?> GetByIdAsync(int productId, CancellationToken cancellationToken);
+        Task<List<Product>> GetByIdsAsync(IEnumerable<int> productIds, CancellationToken cancellationToken);
+
+        Task<Product?> GetByIdWithSupplierAsync(int productId, CancellationToken cancellationToken);
+        Task AddAsync(Product product, CancellationToken cancellationToken);
+        void Update(Product product);
+        void Remove(Product product);
+        Task<bool> ExistsByNameAsync(string productName, int? excludeProductId, CancellationToken cancellationToken);
+
+    }
+}
